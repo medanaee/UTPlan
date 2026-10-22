@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="یوت‌پلن">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07141b"/>
+      <stop offset="1" stop-color="#0b2631"/>
+    </linearGradient>
+    <linearGradient id="gate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7de7ed"/>
+      <stop offset="1" stop-color="#0aa7c2"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <path d="M10 49h44" stroke="#174554" stroke-width="4" stroke-linecap="round"/>
+  <path d="M14 47V24h13v23M37 47V24h13v23" fill="none" stroke="url(#gate)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M14 24h13l-6.5 9L14 24Zm23 0h13l-6.5 9L37 24Z" fill="#b5f7f5" opacity=".9"/>
+  <path d="M20 47V34h4v13M43 47V34h4v13" fill="#08222c"/>
+  <circle cx="32" cy="16" r="3" fill="#f5c76b"/>
+</svg>

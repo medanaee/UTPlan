@@ -14,8 +14,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "سامانه جامع انتخاب واحد و مدیریت چارت درسی | دانشکده فنی",
-  description: "سامانه هوشمند مدیریت چارت تحصیلی، پایش تداخلات کلاسی و امتحانی و نظرات اساتید",
+  title: "utplan",
+  description: "برنامه‌ریزی درسی، چارت تحصیلی، درس‌ها و نظرات اساتید دانشگاه تهران",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
