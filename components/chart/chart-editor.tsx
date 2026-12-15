@@ -388,9 +388,13 @@ export function ChartEditor({
       totalTerms: endSem,
     });
 
+    // Official charts are read-only recommendations from the university source.
+    // Their optional alternatives and term ranges are not a student's personal
+    // graduation plan, so showing personal-plan validation errors here is misleading.
+    const displayedIssues = isReadOnly ? [] : fullResult.issues;
     const courseViolations = new Set<string>();
     const courseWarnings = new Set<string>();
-    fullResult.issues.forEach((issue) => {
+    displayedIssues.forEach((issue) => {
       if (issue.courseId) {
         if (issue.type === "error") {
           courseViolations.add(issue.courseId);
@@ -419,13 +423,13 @@ export function ChartEditor({
       };
     });
 
-    const hasErrors = fullResult.issues.filter((i) => i.type === "error").length > 0;
-    const hasWarnings = fullResult.issues.filter((i) => i.type === "warning").length > 0;
-    const errorCount = fullResult.issues.filter((i) => i.type === "error").length;
-    const warningCount = fullResult.issues.filter((i) => i.type === "warning").length;
+    const hasErrors = displayedIssues.some((i) => i.type === "error");
+    const hasWarnings = displayedIssues.some((i) => i.type === "warning");
+    const errorCount = displayedIssues.filter((i) => i.type === "error").length;
+    const warningCount = displayedIssues.filter((i) => i.type === "warning").length;
 
     return {
-      issues: fullResult.issues,
+      issues: displayedIssues,
       courseViolations,
       courseWarnings,
       semesterCredits,
@@ -436,7 +440,7 @@ export function ChartEditor({
       errorCount,
       warningCount,
     };
-  }, [chart.semesters, allCourses, placedCourseIdMap, activeTrack, categories, totalChartCredits, waivedCourseIds]);
+  }, [chart.semesters, allCourses, placedCourseIdMap, activeTrack, categories, totalChartCredits, waivedCourseIds, isReadOnly]);
 
   // Recalculate SVG connection curves in absolute scroll content space
   const updateSvgCurves = useCallback(() => {
