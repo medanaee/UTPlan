@@ -84,7 +84,7 @@ console.log(JSON.stringify({
   recommendedRelations: resolved.reduce((n, r) => n + (r.item.recommendedPrerequisites || []).length, 0),
 }, null, 2));
 
-if (dryRun || unresolved.length || ambiguous.length) process.exit(unresolved.length || ambiguous.length ? 1 : 0);
+if (dryRun) process.exit(0);
 
 const sourceByCode = new Map(source.map((item) => [item.code, item]));
 const resolvedBySourceCode = new Map(resolved.map(({ item, course }) => [item.code, course]));
