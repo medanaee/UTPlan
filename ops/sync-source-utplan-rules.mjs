@@ -45,9 +45,15 @@ const aliases = new Map([
 ]);
 
 function resolveCourse(name) {
-  const key = normalize(name);
-  const candidates = byName.get(key) || byName.get(aliases.get(key)) || [];
-  return candidates.length === 1 ? candidates[0] : null;
+  const originalKey = normalize(name);
+  const key = aliases.get(originalKey) || originalKey;
+  const exact = byName.get(key) || [];
+  if (exact.length === 1) return exact[0];
+  const fuzzy = rows.filter((row) => {
+    const rowKey = normalize(row.name);
+    return rowKey.includes(key) || key.includes(rowKey);
+  });
+  return fuzzy.length === 1 ? fuzzy[0] : null;
 }
 
 const unresolved = [];
