@@ -34,6 +34,14 @@ const aliases = new Map([
   [normalize("فیزیک عمومی ۲"), normalize("فیزیک ۲")],
   [normalize("تربیت بدنی و ورزش"), normalize("تربیت بدنی")],
   [normalize("زبان انگلیسی عمومی"), normalize("زبان انگلیسی")],
+  [normalize("سیستم‌های دیجیتال ۱"), normalize("سیستم‌های دیجیتال ۱ (مدارمنطقی)")],
+  [normalize("سیستم‌های دیجیتال ۲"), normalize("سیستم‌های دیجیتال ۲ (معماری کامپیوتر)")],
+  [normalize("مدارهای الکتریکی"), normalize("مدارهای الکتریکی (کامپیوتر)")],
+  [normalize("امنیت شبکه"), normalize("مبانی امنیت شبکه های کامپیوتری")],
+  [normalize("انقلاب اسلامی"), normalize("انقلاب اسلامی ایران")],
+  [normalize("هوش مصنوعی در سامانه‌های نهفته"), normalize("هوش مصنوعی در سامانه‌های نهفته (Embedded AI)")],
+  [normalize("آز سیستم‌های دیجیتال ۱"), normalize("آز سیستم‌های دیجیتال ۱ (آز مدار منطقی)")],
+  [normalize("آز سیستم‌های دیجیتال ۲"), normalize("آز سیستم‌های دیجیتال ۲ (آز معماری کامپیوتر)")],
 ]);
 
 function resolveCourse(name) {
@@ -72,7 +80,8 @@ console.log(JSON.stringify({
 
 if (dryRun || unresolved.length || ambiguous.length) process.exit(unresolved.length || ambiguous.length ? 1 : 0);
 
-const relationRows = new Map(resolved.map(({ course }) => [course.id, course]));
+const sourceByCode = new Map(source.map((item) => [item.code, item]));
+const resolvedBySourceCode = new Map(resolved.map(({ item, course }) => [item.code, course]));
 const relationTypes = [
   ["prerequisites", "prerequisite"],
   ["corequisites", "corequisite"],
@@ -85,7 +94,10 @@ try {
     db.prepare("DELETE FROM prerequisites WHERE course_id = ?").run(course.id);
     for (const [field, type] of relationTypes) {
       for (const sourceName of item[field] || []) {
-        const required = resolveCourse(source.find((candidate) => candidate.code === sourceName)?.name || sourceName);
+        const requiredSource = sourceByCode.get(sourceName);
+        const required = requiredSource
+          ? resolvedBySourceCode.get(requiredSource.code)
+          : resolveCourse(sourceName);
         if (!required || required.id === course.id) continue;
         db.prepare(
           "INSERT OR IGNORE INTO prerequisites (id, course_id, required_course_id, type) VALUES (?, ?, ?, ?)"
